@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>EduPilot AI</title>
+<meta name="claude:search" content="EduPilot AI is a student study planner. Students add subjects, exams, marks and attendance, then get a 7-day study timetable that re-plans when sessions are missed, plus spaced-repetition flashcards, goals and streaks. Light and dark themes. Data stays in the browser.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&display=swap">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f6f7fa;--card:#fff;--tx:#141c33;--mu:#505873;--ac:#2a4fd6;--acl:#e6ebff;--bd:#d9deeb;--hi:#ffd23f;--ok:#17703f;--wa:#9a4b00}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1424;--card:#171f36;--tx:#eef1fa;--mu:#a6aecb;--ac:#8fa8ff;--acl:#232d52;--bd:#2c3659;--ok:#6fd49a;--wa:#ffb066}}
+:root[data-theme=dark]{--bg:#0e1424;--card:#171f36;--tx:#eef1fa;--mu:#a6aecb;--ac:#8fa8ff;--acl:#232d52;--bd:#2c3659;--ok:#6fd49a;--wa:#ffb066}
+*,*:before,*:after{box-sizing:inherit}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:1rem/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.15;margin:.2em 0 .5em}
+h1{font-size:clamp(2.2rem,6vw,3.8rem);font-weight:800;letter-spacing:-.02em}h2{font-size:1.6rem}h3{font-size:1.1rem}
+a,button,input,select,textarea,summary{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--bg);border-bottom:1px solid var(--bd);display:flex;gap:.5rem;align-items:center;padding:.6rem 1rem;flex-wrap:wrap}
+body:before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:12}
+.logo{font:800 1.2rem "Bricolage Grotesque",sans-serif;margin-right:auto}.logo b{background:var(--hi);color:#141c33;padding:0 .3em;border-radius:3px}
+.btn{border:1px solid var(--bd);background:var(--card);border-radius:8px;padding:.45rem .8rem;cursor:pointer}
+.btn.p{background:var(--ac);color:var(--bg);border-color:var(--ac);font-weight:600}.btn.s{padding:.2rem .5rem;font-size:.85rem}
+nav.tabs{display:flex;gap:.3rem;overflow-x:auto;padding:.5rem 1rem;border-bottom:1px solid var(--bd)}
+nav.tabs button{border:0;background:none;padding:.4rem .75rem;border-radius:8px;cursor:pointer;white-space:nowrap;color:var(--mu)}
+nav.tabs button[aria-current=page]{background:var(--acl);color:var(--tx);font-weight:700}
+main{max-width:1000px;margin:0 auto;padding:1.2rem 1rem 3rem}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:1rem;margin:0 0 1rem}
+.grid{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:1rem}
+.stat{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:.8rem}.stat b{display:block;font:800 1.5rem "Bricolage Grotesque",sans-serif}.stat span{color:var(--mu);font-size:.9rem}
+form{display:flex;flex-wrap:wrap;gap:.6rem;align-items:end}label{display:flex;flex-direction:column;font-size:.9rem;color:var(--mu);gap:.15rem}
+input,select,textarea{background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:.45rem .6rem;color:var(--tx)}textarea{width:100%;min-height:5rem}
+.row{display:flex;gap:.6rem;align-items:center;justify-content:space-between;padding:.45rem 0;border-top:1px solid var(--bd);flex-wrap:wrap}
+.bar{height:.7rem;background:var(--acl);border-radius:6px;overflow:hidden;min-width:120px;flex:1}.bar i{display:block;height:100%;background:var(--ac)}
+.note{background:var(--acl);border-radius:8px;padding:.6rem .8rem}.mu{color:var(--mu)}.ok{color:var(--ok)}.wa{color:var(--wa)}
+table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:.4rem;border-top:1px solid var(--bd);vertical-align:top}
+.hero{padding:2.5rem 0 1rem;background:linear-gradient(var(--bd) 1px,transparent 1px) 0 0/100% 2rem}
+.hero p{max-width:34rem;font-size:1.15rem}mark{background:var(--hi);color:#141c33;padding:0 .15em}
+details{border-top:1px solid var(--bd);padding:.6rem 0}summary{cursor:pointer;font-weight:600}
+#msg{position:fixed;bottom:calc(1rem + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:.6rem 1rem;border-radius:8px;z-index:20}
+@media(prefers-reduced-motion:no-preference){.card{transition:border-color .15s}}
+</style></head><body>
+<header class="top"><span class="logo">Edu<b>Pilot</b> AI</span><span id="hb"></span>
+<button class="btn" data-a="theme" aria-label="Switch light or dark theme">Theme</button>
+<button class="btn" data-a="size" aria-label="Change text size">Aa</button></header>
+<div id="app"></div><div id="msg" role="status" aria-live="polite" hidden></div>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const K='edupilot_v1',uid=()=>Math.random().toString(36).slice(2,9);
+const iso=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10),today=()=>iso(new Date());
+let S;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
+S=S||{name:'',subjects:[],marks:[],att:[],sessions:[],cards:[],goals:[],hours:3,start:18,demo:false};
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+let view='dash',reveal=false,tutorSent=false,fs=16;
+const TABS=[['dash','Dashboard'],['subj','Subjects'],['sched','Schedule'],['att','Attendance'],['marks','Marks'],['rev','Revise'],['goals','Goals'],['tutor','AI Tutor'],['stat','Status']];
+const sub=id=>S.subjects.find(x=>x.id==id),nm=id=>sub(id)?esc(sub(id).name):'(removed)';
+const opts=()=>S.subjects.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('');
+const fmt=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+const subAvg=id=>{const m=S.marks.filter(x=>x.sid==id);return m.length?m.reduce((a,x)=>a+x.sc/x.mx*100,0)/m.length:null};
+const avg=()=>S.marks.length?S.marks.reduce((a,x)=>a+x.sc/x.mx*100,0)/S.marks.length:null;
+const attOf=id=>{const a=S.att.filter(x=>x.sid==id);return{p:a.filter(x=>x.p).length,t:a.length}};
+const attAll=()=>S.att.length?S.att.filter(x=>x.p).length/S.att.length*100:null;
+function streak(){const ds=new Set(S.sessions.filter(x=>x.st=='done').map(x=>x.date));let n=0,d=new Date();if(!ds.has(iso(d)))d.setDate(d.getDate()-1);while(ds.has(iso(d))){n++;d.setDate(d.getDate()-1)}return n}
+function flash(t){const m=$('#msg');m.textContent=t;m.hidden=false;clearTimeout(flash.t);flash.t=setTimeout(()=>m.hidden=true,3500)}
+/* Scheduler: score = priority x difficulty x urgency / (1 + minutes already allocated). Missed time raises a subject's need. */
+function plan(){
+ S.sessions=S.sessions.filter(x=>x.st!='planned'||x.date<today());
+ const alloc={};S.sessions.forEach(x=>{if(x.st=='missed')alloc[x.sid]=(alloc[x.sid]||0)-x.min/2;if(x.st=='done')alloc[x.sid]=(alloc[x.sid]||0)+x.min});
+ const t0=new Date();t0.setHours(0,0,0,0);
+ for(let d=0;d<7;d++){const day=new Date(t0);day.setDate(day.getDate()+d);const ds=iso(day);
+  const end=S.start*60+S.hours*60;let t=Math.max(S.start*60,...S.sessions.filter(x=>x.date==ds).map(x=>x.s+x.min+10));
+  while(t+50<=end){
+   const c=S.subjects.map(s=>{const left=s.exam?Math.round((new Date(s.exam)-day)/864e5):30;return{s,left,sc:left<0?-1:s.pri*s.diff*(1+7/Math.max(1,left))/(1+Math.max(0,alloc[s.id]||0)/120)}}).filter(x=>x.sc>0).sort((a,b)=>b.sc-a.sc)[0];
+   if(!c)return;
+   S.sessions.push({id:uid(),sid:c.s.id,date:ds,s:t,min:50,kind:c.left<=3?'revision':'study',st:'planned'});
+   alloc[c.s.id]=(alloc[c.s.id]||0)+50;t+=60}}
+}
+const H={
+ start(f){S.name=f.name.trim()},
+ subj(f){S.subjects.push({id:uid(),name:f.name.trim(),pri:+f.pri,diff:+f.diff,exam:f.exam})},
+ mark(f){if(!(+f.sc>=0&&+f.mx>0&&+f.sc<=+f.mx))return'Score must be between 0 and the maximum.';S.marks.push({sid:f.sid,t:f.t.trim(),sc:+f.sc,mx:+f.mx})},
+ att(f){S.att=S.att.filter(a=>!(a.sid==f.sid&&a.d==f.d));S.att.push({sid:f.sid,d:f.d,p:f.p=='1'})},
+ card(f){S.cards.push({id:uid(),q:f.q.trim(),a:f.a.trim(),ease:2.5,int:0,next:today()})},
+ goal(f){S.goals.push({id:uid(),t:f.t.trim(),done:false})},
+ set(f){S.hours=Math.min(8,Math.max(1,+f.hours));S.start=+f.start},
+ tutor(f){tutorSent=true}
+};
+document.addEventListener('submit',e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target)),r=H[e.target.dataset.f](f);if(typeof r=='string'){flash(r);return}if(e.target.dataset.f=='subj'||e.target.dataset.f=='set')plan();save();render()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,i=b.dataset.i;
+ if(a=='nav'){view=i;reveal=false;tutorSent=false}
+ else if(a=='theme'){const r=document.documentElement,d=getComputedStyle(r).getPropertyValue('--bg').trim()=='#0e1424';r.dataset.theme=d?'light':'dark'}
+ else if(a=='size'){fs=fs>=20?16:fs+2;document.documentElement.style.fontSize=fs+'px'}
+ else if(a=='delsubj'){S.subjects=S.subjects.filter(x=>x.id!=i);S.sessions=S.sessions.filter(x=>x.sid!=i);plan()}
+ else if(a=='plan'){plan();flash('Timetable updated.')}
+ else if(a=='done'||a=='miss'){const x=S.sessions.find(s=>s.id==i);x.st=a=='done'?'done':'missed';if(a=='miss'){plan();flash('That is fine. Your plan has been rebalanced.')}}
+ else if(a=='delsess'){S.sessions=S.sessions.filter(x=>x.id!=i)}
+ else if(a=='reveal'){reveal=true}
+ else if(a=='rate'){const c=S.cards.find(x=>x.id==i),r=b.dataset.r;if(r=='0'){c.int=1;c.ease=Math.max(1.3,c.ease-.2)}else if(r=='1'){c.int=c.int?Math.round(c.int*c.ease):1}else{c.int=c.int?Math.round(c.int*c.ease*1.3):3;c.ease+=.1}
+  const d=new Date();d.setDate(d.getDate()+c.int);c.next=iso(d);reveal=false}
+ else if(a=='gt'){const g=S.goals.find(x=>x.id==i);g.done=!g.done}
+ else if(a=='gdel'){S.goals=S.goals.filter(x=>x.id!=i)}
+ else if(a=='demo'){demo()}
+ else if(a=='reset'){S={name:S.name,subjects:[],marks:[],att:[],sessions:[],cards:[],goals:[],hours:3,start:18,demo:false}}
+ else if(a=='home'){S.name=''}
+ save();render()});
+function demo(){const d=n=>{const x=new Date();x.setDate(x.getDate()+n);return iso(x)};
+ const a=uid(),b=uid(),c=uid();S.subjects=[{id:a,name:'Mathematics',pri:5,diff:4,exam:d(9)},{id:b,name:'Physics',pri:4,diff:3,exam:d(14)},{id:c,name:'English',pri:2,diff:2,exam:d(21)}];
+ S.marks=[{sid:a,t:'Unit test 1',sc:62,mx:100},{sid:b,t:'Quiz 1',sc:34,mx:50},{sid:c,t:'Essay',sc:15,mx:20}];
+ S.att=[];[a,b,c].forEach((s,k)=>{for(let i=1;i<=12;i++)S.att.push({sid:s,d:d(-i),p:(i+k)%5!=0})});
+ S.cards=[{id:uid(),q:'Derivative of x^2?',a:'2x',ease:2.5,int:0,next:today()},{id:uid(),q:"Newton's second law?",a:'F = m a',ease:2.5,int:0,next:today()}];
+ S.goals=[{id:uid(),t:'Finish 2 study sessions today',done:false}];S.demo=true;plan()}
+const stat=(l,v)=>`<div class="stat"><b>${v}</b><span>${l}</span></div>`;
+const bars=rows=>rows.map(([n,v])=>`<div class="row"><span style="min-width:8rem">${n}</span><div class="bar" role="img" aria-label="${n}: ${v==null?'no data':v.toFixed(0)+' percent'}"><i style="width:${v||0}%"></i></div><b>${v==null?'—':v.toFixed(0)+'%'}</b></div>`).join('');
+const empty=(t,l,v)=>`<p class="note">${t} <button class="btn s" data-a="nav" data-i="${v}">${l}</button></p>`;
+const V={
+dash(){const m=avg(),a=attAll(),nx=S.subjects.filter(s=>s.exam>=today()).sort((x,y)=>x.exam>y.exam?1:-1)[0],td=S.sessions.filter(x=>x.date==today()).sort((x,y)=>x.s-y.s),due=S.cards.filter(c=>c.next<=today()).length;
+ return`<h2>Welcome, ${esc(S.name)}</h2>${S.demo?'<p class="note">Sample data is loaded. It is not yours. <button class="btn s" data-a="reset">Clear it</button></p>':''}
+ ${S.subjects.length?'':empty('Start by adding your subjects and exam dates.','Add subjects','subj')+'<p><button class="btn" data-a="demo">Load sample data to explore</button></p>'}
+ <div class="grid">${stat('Average mark',m==null?'—':m.toFixed(0)+'%')}${stat('Attendance',a==null?'—':a.toFixed(0)+'%')}${stat('Next exam',nx?esc(nx.name)+', '+nx.exam:'—')}${stat('Cards due',due)}${stat('Study streak',streak()+' days')}</div>
+ <section class="card"><h3>Today's sessions</h3>${td.length?td.map(x=>`<div class="row"><span>${fmt(x.s)} ${nm(x.sid)} (${x.kind}) </span><span>${x.st}</span></div>`).join(''):'<p class="mu">Nothing planned today.</p>'}</section>
+ <section class="card"><h3>Subject performance</h3>${S.subjects.length?bars(S.subjects.map(s=>[esc(s.name),subAvg(s.id)])):'<p class="mu">Add subjects and marks to see this chart.</p>'}</section>
+ <section class="card"><h3>Keep going</h3><p>${S.goals.some(g=>g.done)?'You are making progress. Nice work.':'No pressure. Pick one small goal for today.'}</p></section>`},
+subj(){return`<h2>Subjects</h2><section class="card"><form data-f="subj"><label>Name<input name="name" required maxlength="40"></label><label>Priority (1-5)<input name="pri" type="number" min="1" max="5" value="3" required></label><label>Difficulty (1-5)<input name="diff" type="number" min="1" max="5" value="3" required></label><label>Exam date<input name="exam" type="date" required></label><button class="btn p">Add subject</button></form></section>
+ <section class="card">${S.subjects.map(s=>`<div class="row"><span>${esc(s.name)}: priority ${s.pri}, difficulty ${s.diff}, exam ${s.exam}</span><button class="btn s" data-a="delsubj" data-i="${s.id}">Remove</button></div>`).join('')||'<p class="mu">No subjects yet.</p>'}</section>`},
+sched(){const days={};S.sessions.filter(x=>x.date>=today()).sort((a,b)=>a.date>b.date?1:a.date<b.date?-1:a.s-b.s).forEach(x=>(days[x.date]=days[x.date]||[]).push(x));
+ return`<h2>Schedule</h2><section class="card"><form data-f="set"><label>Study hours per day<input name="hours" type="number" min="1" max="8" value="${S.hours}"></label><label>Start hour (0-23)<input name="start" type="number" min="0" max="22" value="${S.start}"></label><button class="btn p">Save and replan</button><button type="button" class="btn" data-a="plan">Replan now</button></form>
+ <p class="mu">Blocks are 50 minutes with a 10 minute break. Higher priority, harder subjects and nearer exams get more time. Missed sessions raise a subject's share when you replan. To edit by hand, mark, remove or replan.</p></section>
+ ${Object.keys(days).length?Object.entries(days).map(([d,l])=>`<section class="card"><h3>${d}</h3>${l.map(x=>`<div class="row"><span>${fmt(x.s)}-${fmt(x.s+x.min)} ${nm(x.sid)} (${x.kind}) <em class="mu">${x.st}</em></span><span>${x.st=='planned'?`<button class="btn s" data-a="done" data-i="${x.id}">Done</button> <button class="btn s" data-a="miss" data-i="${x.id}">Missed</button> `:''}<button class="btn s" data-a="delsess" data-i="${x.id}" aria-label="Remove session">Remove</button></span></div>`).join('')}</section>`).join(''):empty('No timetable yet. Add subjects with exam dates first.','Add subjects','subj')}`},
+att(){return`<h2>Attendance</h2><section class="card"><form data-f="att"><label>Subject<select name="sid" required>${opts()}</select></label><label>Date<input name="d" type="date" value="${today()}" required></label><label>Status<select name="p"><option value="1">Present</option><option value="0">Absent</option></select></label><button class="btn p">Save record</button></form></section>
+ <section class="card">${S.subjects.map(s=>{const {p,t}=attOf(s.id),pc=t?p/t*100:null,T=.75;const need=t&&pc<75?Math.ceil((T*t-p)/(1-T)):0,skip=t&&pc>=75?Math.floor((p-T*t)/T):0;
+ return`<div class="row"><span>${esc(s.name)}: ${p}/${t}</span><div class="bar" role="img" aria-label="${esc(s.name)} attendance ${pc==null?'no data':pc.toFixed(0)} percent"><i style="width:${pc||0}%"></i></div><b>${pc==null?'—':pc.toFixed(0)+'%'}</b><span class="${need?'wa':'ok'}">${t?(need?'Estimate: attend the next '+need+' classes to reach 75%':'Estimate: you can miss about '+skip+' and stay at 75%'):'No records'}</span></div>`}).join('')||'<p class="mu">Add subjects first.</p>'}</section>`},
+marks(){return`<h2>Marks</h2><section class="card"><form data-f="mark"><label>Subject<select name="sid" required>${opts()}</select></label><label>Title<input name="t" required maxlength="40"></label><label>Score<input name="sc" type="number" min="0" step="any" required></label><label>Out of<input name="mx" type="number" min="1" step="any" value="100" required></label><button class="btn p">Add marks</button></form></section>
+ <section class="card"><h3>Subject averages</h3>${bars(S.subjects.map(s=>[esc(s.name),subAvg(s.id)]))}</section>
+ <section class="card"><table><tr><th>Subject</th><th>Test</th><th>Score</th></tr>${S.marks.map(x=>`<tr><td>${nm(x.sid)}</td><td>${esc(x.t)}</td><td>${x.sc}/${x.mx}</td></tr>`).join('')}</table><p class="mu">Marks are your own entries. Predictions are not part of this version.</p></section>`},
+rev(){const due=S.cards.filter(c=>c.next<=today()),c=due[0];
+ return`<h2>Revise</h2><section class="card"><h3>Add a flashcard</h3><form data-f="card"><label>Question<input name="q" required maxlength="200"></label><label>Answer<input name="a" required maxlength="200"></label><button class="btn p">Add card</button></form></section>
+ <section class="card"><h3>${due.length} due today of ${S.cards.length}</h3>${c?`<p><b>${esc(c.q)}</b></p>${reveal?`<p>${esc(c.a)}</p><button class="btn" data-a="rate" data-i="${c.id}" data-r="0">Again</button> <button class="btn" data-a="rate" data-i="${c.id}" data-r="1">Good</button> <button class="btn" data-a="rate" data-i="${c.id}" data-r="2">Easy</button>`:'<button class="btn p" data-a="reveal">Show answer</button>'}`:'<p class="mu">Nothing due. Cards return on a spaced schedule: Again repeats tomorrow, Good and Easy stretch the gap.</p>'}</section>`},
+goals(){return`<h2>Goals</h2><section class="card"><form data-f="goal"><label>New goal<input name="t" required maxlength="80"></label><button class="btn p">Add goal</button></form></section>
+ <section class="card">${S.goals.map(g=>`<div class="row"><label style="flex-direction:row;align-items:center;gap:.5rem;color:var(--tx)"><input type="checkbox" ${g.done?'checked':''} data-a="gt" data-i="${g.id}"> ${esc(g.t)}</label><button class="btn s" data-a="gdel" data-i="${g.id}">Remove</button></div>`).join('')||'<p class="mu">No goals yet. One small goal is enough.</p>'}<p class="mu">Study streak: ${streak()} days. Missing a day is normal. Take a short break every hour.</p></section>`},
+tutor(){return`<h2>AI Tutor</h2><p class="note"><b>Not connected.</b> This page has no server, so it cannot call a language model, and API keys must never be placed in browser code. Nothing you type here is sent anywhere.</p>
+ <section class="card"><form data-f="tutor"><label>Subject<input name="s"></label><label>Topic<input name="t"></label><label>Mode<select name="m"><option>Beginner</option><option>Visual</option><option>Exam</option></select></label><label>Difficulty<select name="d"><option>Easy</option><option>Medium</option><option>Hard</option></select></label><label style="width:100%">Question<textarea name="q" required></textarea></label><button class="btn p">Ask</button></form>${tutorSent?'<p class="wa" role="alert">No answer generated: the tutor needs a backend with a configured model (see the FastAPI plan in the project README).</p>':''}</section>`},
+stat(){const R=[['Subjects, exam dates','Implemented'],['7-day scheduler with breaks, missed-session replanning','Implemented'],['Attendance with 75% estimates','Implemented'],['Marks and subject averages','Implemented'],['Spaced-repetition flashcards','Implemented'],['Goals, streak','Implemented'],['Light/dark theme, text size','Implemented'],['Sample data','Demonstration (labelled)'],['AI tutor, document simplifier','Awaiting backend and model configuration'],['Accounts, PostgreSQL, teacher/admin, community, ML predictions','Not built in this version']];
+ return`<h2>Status</h2><section class="card"><table>${R.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table><p class="mu">Data is stored only in this browser. Clearing site data erases it.</p><button class="btn" data-a="reset">Erase my data</button></section>`}};
+function landing(){return`<main><section class="hero"><h1>Your week, planned around <mark>your exams</mark>.</h1><p>EduPilot AI turns subjects, exam dates, marks and attendance into a study timetable that adjusts when life gets in the way.</p>
+ <form data-f="start"><label>Your name<input name="name" required maxlength="30" autocomplete="given-name"></label><button class="btn p">Start planning</button></form><p class="mu">No account needed. Your data stays in this browser.</p></section>
+ <section class="grid">${[['Plans','Builds a 7-day timetable weighted by priority, difficulty and exam distance.'],['Rebalances','Mark a session missed and the plan shifts without blame.'],['Tracks','Marks, attendance targets and goals in one place.'],['Remembers','Flashcards return on a spaced schedule.']].map(x=>`<div class="stat"><b style="font-size:1.1rem">${x[0]}</b><span>${x[1]}</span></div>`).join('')}</section>
+ <section class="card"><h2>How it works</h2><p>Add subjects with an exam date. Set your daily study hours. Open Schedule and mark sessions done or missed. That is all.</p></section>
+ <section class="card"><h2>Questions</h2><details><summary>Is the AI tutor live?</summary><p>No. It needs a server and model key, so it is shown as not connected rather than faked.</p></details><details><summary>Where is my data?</summary><p>Only in this browser's storage. Use Erase my data in Status to remove it.</p></details><details><summary>Does it predict my results?</summary><p>No. This version does not make predictions.</p></details></section></main>`}
+function render(){const el=$('#app');
+ if(!S.name){$('#hb').innerHTML='';el.innerHTML=landing();return}
+ $('#hb').innerHTML='<button class="btn" data-a="home">Sign out</button>';
+ el.innerHTML=`<nav class="tabs" aria-label="Sections">${TABS.map(t=>`<button data-a="nav" data-i="${t[0]}" ${view==t[0]?'aria-current="page"':''}>${t[1]}</button>`).join('')}</nav><main>${V[view]()}</main>`}
+render();
+</script></body></html>
